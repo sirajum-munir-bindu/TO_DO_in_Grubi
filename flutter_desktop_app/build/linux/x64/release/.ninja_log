@@ -1,0 +1,69 @@
+# ninja log v7
+1	92	1798658106518629800	plugins/jni/shared/CMakeFiles/jni.dir/include/dart_api_dl.c.o	7aa5628c29bbb2bf
+1	131	1798658106518629800	plugins/jni/shared/CMakeFiles/jni.dir/dartjni.c.o	84253b308d3f7934
+1	526	1798658106518629800	plugins/jni/shared/CMakeFiles/jni.dir/third_party/global_jni_env.c.o	151c5fac4400e00b
+526	549	1798658107043626800	plugins/jni/shared/libdartjni.so	d10ccaadda47531c
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/libflutter_linux_gtk.so	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_basic_message_channel.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_binary_codec.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_binary_messenger.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_dart_project.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_engine.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_json_message_codec.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_json_method_codec.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_message_codec.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_method_call.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_method_channel.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_method_codec.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_method_response.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_plugin_registrar.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_plugin_registry.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_standard_message_codec.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_standard_method_codec.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_string_codec.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_value.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_view.h	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/flutter_linux.h	d20cbea18e972768
+1	22518	1798658106518629800	flutter/_phony_	d20cbea18e972768
+1	22518	1798658106518629800	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/build/linux/x64/release/flutter/_phony_	d20cbea18e972768
+22519	23044	1798658129036500600	runner/CMakeFiles/etpm_desktop.dir/my_application.cc.o	20ac845633d26a11
+22519	23068	1798658129036500600	runner/CMakeFiles/etpm_desktop.dir/__/flutter/generated_plugin_registrant.cc.o	6f0358a1b67ed544
+22519	23190	1798658129036500600	runner/CMakeFiles/etpm_desktop.dir/main.cc.o	74fd6ce81d982e5e
+22519	23239	1798658129036500600	plugins/window_manager/CMakeFiles/window_manager_plugin.dir/window_manager_plugin.cc.o	12cd3ee645b3454d
+22519	23259	1798658129036500600	plugins/screen_retriever_linux/CMakeFiles/screen_retriever_linux_plugin.dir/screen_retriever_linux_plugin.cc.o	4c92875dde9a6472
+22518	23260	1798658129035500600	plugins/file_selector_linux/CMakeFiles/file_selector_linux_plugin.dir/file_selector_plugin.cc.o	1bb06767648628b9
+23239	23315	1798658129756496400	plugins/window_manager/libwindow_manager_plugin.so	af33d8d96b4e5b56
+23259	23331	1798658129776496300	plugins/screen_retriever_linux/libscreen_retriever_linux_plugin.so	1a46dea3b8f1b200
+22519	23413	1798658129036500600	plugins/file_selector_linux/CMakeFiles/file_selector_linux_plugin.dir/messages.g.cc.o	3b5b1361155e0ebc
+23414	23474	1798658129931495400	plugins/file_selector_linux/libfile_selector_linux_plugin.so	e48c05e5afce8ff5
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/libflutter_linux_gtk.so	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_basic_message_channel.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_binary_codec.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_binary_messenger.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_dart_project.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_engine.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_json_message_codec.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_json_method_codec.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_message_codec.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_method_call.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_method_channel.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_method_codec.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_method_response.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_plugin_registrar.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_plugin_registry.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_standard_message_codec.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_standard_method_codec.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_string_codec.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_value.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/fl_view.h	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/linux/flutter/ephemeral/flutter_linux/flutter_linux.h	d20cbea18e972768
+1	23171	1798658237698877000	flutter/_phony_	d20cbea18e972768
+1	23171	1798658237698877000	/run/media/bindu/HDD2/VS code/TO_DO_in_Grubi/flutter_desktop_app/build/linux/x64/release/flutter/_phony_	d20cbea18e972768
+23183	23269	1798658260880743900	plugins/screen_retriever_linux/libscreen_retriever_linux_plugin.so	3123da9d7f2ba3f5
+23183	23269	1798658260880743900	plugins/file_selector_linux/libfile_selector_linux_plugin.so	bd60442abe28737a
+23183	23269	1798658260880743900	plugins/window_manager/libwindow_manager_plugin.so	fc897b7a8cb3338
+23183	23637	1798658260880743900	runner/CMakeFiles/etpm_desktop.dir/__/flutter/generated_plugin_registrant.cc.o	6f0358a1b67ed544
+23182	25956	1798658260879744000	plugins/flutter_secure_storage_linux/CMakeFiles/flutter_secure_storage_linux_plugin.dir/flutter_secure_storage_linux_plugin.cc.o	4a68662434eb6e01
+25957	26024	1798658263654728000	plugins/flutter_secure_storage_linux/libflutter_secure_storage_linux_plugin.so	25734a36c1f49d78
+26024	26102	1798658263721727600	intermediates_do_not_run/etpm_desktop	d618ad97f1ed52ef
+26102	26136	1798658263799727200	CMakeFiles/install.util	135b0772d6b28fc2
