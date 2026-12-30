@@ -1,0 +1,61 @@
+# Docker Compose override to run the migrated Groovy + Grails 7 backend
+# Usage: docker compose -f docker-compose.yml -f docker-compose.grails.yml up --build -d
+# Uses distinct container names (etpm-grails-*) and a non-conflicting Valkey host port (6380)
+# so it runs cleanly side-by-side without touching any existing `to-do` containers or volumes.
+
+services:
+  postgres:
+    container_name: etpm-grails-postgres
+    ports: !override
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./grails-backend/docker/02-apply-schema.sh:/docker-entrypoint-initdb.d/02-apply-schema.sh:ro
+      - ./backend/conf/evolutions/default:/evolutions:ro
+
+  valkey:
+    container_name: etpm-grails-valkey
+    ports: !override
+      - "127.0.0.1:${VALKEY_PORT:-6380}:6379"
+
+  backend:
+    build:
+      context: ./grails-backend
+      dockerfile: Dockerfile
+    container_name: etpm-grails-backend
+    environment:
+      PORT: "9000"
+      APP_ENV: ${APP_ENV:-production}
+      DATABASE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-task_mgmt}
+      POSTGRES_USER: ${POSTGRES_USER:-task_mgmt_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev_postgres_password_change_me}
+      VALKEY_URI: redis://:${VALKEY_PASSWORD:-dev_valkey_password_change_me}@valkey:6379/0
+      VALKEY_ENABLED: ${VALKEY_ENABLED:-true}
+      JWT_SECRET: ${JWT_SECRET:-dev_only_replace_this_with_a_long_random_jwt_signing_secret_key_0001}
+      JWT_ISSUER: ${JWT_ISSUER:-employee-task-mgmt}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-employee-task-mgmt-clients}
+      JWT_ACCESS_TTL_MINUTES: ${JWT_ACCESS_TTL_MINUTES:-15}
+      REFRESH_TOKEN_TTL_DAYS: ${REFRESH_TOKEN_TTL_DAYS:-7}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:8080,http://localhost:4200}
+      BOOTSTRAP_ADMIN_ENABLED: ${BOOTSTRAP_ADMIN_ENABLED:-true}
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-superadmin@company.local}
+      BOOTSTRAP_ADMIN_NAME: ${BOOTSTRAP_ADMIN_NAME:-System Super Admin}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-ChangeMe!SuperAdmin2026}
+      ENABLE_API_DOCS: ${ENABLE_API_DOCS:-true}
+      AUTH_RATE_LIMIT_PER_MINUTE: ${AUTH_RATE_LIMIT_PER_MINUTE:-15}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9000/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  frontend:
+    container_name: etpm-grails-frontend
+
+  waf:
+    container_name: etpm-grails-waf
+    ports: !override
+      - "${WAF_HTTP_PORT:-8080}:8080"

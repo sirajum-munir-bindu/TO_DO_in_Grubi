@@ -1,0 +1,5 @@
+
+info.app.version=1.0.0-SNAPSHOT
+info.app.name=employee-task-mgmt-grails-api
+grails.env=production
+info.app.grailsVersion=7.2.5

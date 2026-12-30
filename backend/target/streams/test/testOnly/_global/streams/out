@@ -1,0 +1,19 @@
+[debug] javaOptions: Vector(-Dconfig.file=conf/application.test.conf)
+[debug] Forking tests - parallelism = false
+[debug] Create a single-thread test executor
+[debug] Runner for org.scalatest.tools.Framework produced 1 initial tasks for 1 tests.
+[debug]   Running TaskDef(PostgresTaskConcurrencySpec, sbt.ForkMain$SubclassFingerscan@3e9b1010, false, [SuiteSelector])
+[info] PostgresTaskConcurrencySpec:
+[info] TaskRepository.transitionStatus (PostgreSQL integration)
+[info] - should enforce one DOING task per project sequentially and under concurrency *** FAILED ***
+[info]   anorm.AnormException: TypeDoesNotMatch(Cannot convert 3a567705-657d-4eaa-bc6f-84a3f6176a59: java.util.UUID to Long for column ColumnName(user_roles.user_id,Some(user_id)))
+[info]   ...
+[debug]     Produced 0 nested tasks and 1 events.
+[info] Run completed in 1 second, 2 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	PostgresTaskConcurrencySpec
+[error] (Test / testOnly) sbt.TestsFailedException: Tests unsuccessful

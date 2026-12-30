@@ -1,0 +1,17 @@
+[debug] Created transactional ClassFileManager with tempDir = /run/media/bindu/HDD/VS code/To-Do/backend/target/scala-3.3.5/classes.bak
+[debug] About to delete class files:
+[debug] 	UserRepository.class
+[debug] 	UserService.class
+[debug] 	UserRepository.tasty
+[debug] 	UserService.tasty
+[debug] We backup class files:
+[debug] 	UserRepository.class
+[debug] 	UserService.class
+[debug] 	UserRepository.tasty
+[debug] 	UserService.tasty
+[debug] Registering generated classes:
+[debug] 	UserRepository.class
+[debug] 	UserService.class
+[debug] 	UserRepository.tasty
+[debug] 	UserService.tasty
+[debug] Removing the temporary directory used for backing up class files: /run/media/bindu/HDD/VS code/To-Do/backend/target/scala-3.3.5/classes.bak

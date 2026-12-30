@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.etpm.ProjectMemberStatsSpec" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-30T18:28:47.877Z" hostname="bindu-B560M-AORUS-ELITE" time="0.2">
+  <properties/>
+  <testcase name="computes accurate per-member counts, overdue items, zero-task members, and unassigned tasks" classname="com.etpm.ProjectMemberStatsSpec" time="0.2"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

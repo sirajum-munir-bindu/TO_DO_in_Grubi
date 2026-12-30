@@ -1,0 +1,10 @@
+build/
+.gradle/
+.env
+.env.*
+!.env.example
+*.log
+.git/
+.gitignore
+MIGRATION_REPORT.md
+README.md

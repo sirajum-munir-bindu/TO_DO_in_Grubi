@@ -1,0 +1,61 @@
+[debug] javaOptions: Vector(-Dconfig.file=conf/application.test.conf)
+[debug] Forking tests - parallelism = false
+[debug] Create a single-thread test executor
+[debug] Runner for org.scalatest.tools.Framework produced 6 initial tasks for 6 tests.
+[debug]   Running TaskDef(PostgresTaskConcurrencySpec, sbt.ForkMain$SubclassFingerscan@3e9b1010, false, [SuiteSelector])
+[info] PostgresTaskConcurrencySpec:
+[info] TaskRepository.transitionStatus (PostgreSQL integration)
+[info] - should enforce one DOING task per project sequentially and under concurrency !!! CANCELED !!!
+[info]   TEST_DATABASE_URL not set; skipping live PostgreSQL concurrency test (PostgresTaskConcurrencySpec.scala:31)
+[debug]     Produced 0 nested tasks and 1 events.
+[debug]   Running TaskDef(ValidationUtilSpec, sbt.ForkMain$SubclassFingerscan@6c3708b3, false, [SuiteSelector])
+[info] ValidationUtilSpec:
+[info] ValidationUtil
+[info] - should normalize valid emails and reject malformed ones
+[info] - should enforce password complexity policy
+[info] - should validate date ranges properly
+[info] - should clamp pagination safely
+[debug]     Produced 0 nested tasks and 4 events.
+[debug]   Running TaskDef(DomainModelSpec, sbt.ForkMain$SubclassFingerscan@6f1fba17, false, [SuiteSelector])
+[info] DomainModelSpec:
+[info] TaskStatus.isAllowedTransition
+[info] - should allow employees to move TODO -> DOING -> DONE and DOING -> TODO
+[info] - should prevent employees from skipping TODO -> DONE or reopening DONE tasks
+[info] - should allow project managers to reopen DONE -> TODO but not directly DONE -> DOING
+[info] AuthenticatedPrincipal.hasPermission
+[info] - should always grant permissions to SUPER_ADMIN
+[info] - should only grant explicitly assigned permissions to EMPLOYEE
+[debug]     Produced 0 nested tasks and 5 events.
+[debug]   Running TaskDef(ProjectMemberStatsSpec, sbt.ForkMain$SubclassFingerscan@185d8b6, false, [SuiteSelector])
+[info] ProjectMemberStatsSpec:
+[info] ProjectRepository.getMemberStats (PostgreSQL integration)
+[info] - should compute accurate per-member counts, overdue items, zero-task members, and unassigned tasks !!! CANCELED !!!
+[info]   TEST_DATABASE_URL not set; skipping live PostgreSQL member stats test (ProjectMemberStatsSpec.scala:18)
+[debug]     Produced 0 nested tasks and 1 events.
+[debug]   Running TaskDef(AuthCryptoSpec, sbt.ForkMain$SubclassFingerscan@67784306, false, [SuiteSelector])
+[info] AuthCryptoSpec:
+[info] PasswordHasher (Argon2id)
+[info] - should hash and verify matching passwords using argon2id
+[info] JwtService
+[info] - should generate and verify a valid access token
+[info] - should reject tampered tokens
+[info] - should generate unique opaque refresh tokens with deterministic sha256 hashes
+[debug]     Produced 0 nested tasks and 4 events.
+[debug]   Running TaskDef(ProjectApprovalSpec, sbt.ForkMain$SubclassFingerscan@335eadca, false, [SuiteSelector])
+[info] ProjectApprovalSpec:
+[info] Project Approval Workflow (PostgreSQL integration)
+[info] - should hide PENDING_APPROVAL and REJECTED projects from members until Admin approves them !!! CANCELED !!!
+[info]   TEST_DATABASE_URL not set; skipping live PostgreSQL approval workflow test (ProjectApprovalSpec.scala:17)
+[debug]     Produced 0 nested tasks and 1 events.
+[info] Run completed in 904 milliseconds.
+[info] Total number of tests run: 13
+[info] Suites: completed 6, aborted 0
+[info] Tests: succeeded 13, failed 0, canceled 3, ignored 0, pending 0
+[info] All tests passed.
+[debug] Passed tests:
+[debug] 	PostgresTaskConcurrencySpec
+[debug] 	ValidationUtilSpec
+[debug] 	DomainModelSpec
+[debug] 	ProjectMemberStatsSpec
+[debug] 	AuthCryptoSpec
+[debug] 	ProjectApprovalSpec

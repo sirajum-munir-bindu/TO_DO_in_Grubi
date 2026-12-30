@@ -1,0 +1,70 @@
+{
+  order coraza_waf first
+  auto_https off
+  admin off
+
+  log {
+    output stdout
+    format json
+    level INFO
+  }
+}
+
+:8080 {
+  encode zstd gzip
+
+  # Coraza WAF with OWASP Core Rule Set (CRS)
+  # Switch blocking/detection mode via CORAZA_SECRULEENGINE (On | DetectionOnly)
+  coraza_waf {
+    load_owasp_crs
+    directives `
+      Include @coraza.conf-recommended
+      SecRuleEngine {$CORAZA_SECRULEENGINE:On}
+
+      # Request body inspection & limits (10 MiB total, 128 KiB non-file)
+      SecRequestBodyAccess On
+      SecRequestBodyLimit {$CORAZA_REQUEST_BODY_LIMIT:10485760}
+      SecRequestBodyNoFilesLimit 131072
+      SecRequestBodyLimitAction Reject
+
+      # Response body inspection disabled for API performance
+      SecResponseBodyAccess Off
+
+      # Enable JSON security audit logging (RE2-compatible: matches 5xx and 4xx except 404)
+      SecAuditEngine RelevantOnly
+      SecAuditLogRelevantStatus "^(?:5|4(?:0[0-35-9]|[1-9][0-9]))"
+      SecAuditLogParts ABIJDEFHZ
+      SecAuditLogType Serial
+      SecAuditLogFormat JSON
+      SecAuditLog /var/log/coraza/audit.log
+
+      # OWASP CRS configuration
+      SecAction "id:900000,phase:1,pass,t:none,nolog,setvar:tx.blocking_paranoia_level={$CORAZA_PARANOIA_LEVEL:1}"
+      Include @crs-setup.conf.example
+      Include /opt/coraza/rules.d/custom-exclusions.conf
+      Include @owasp_crs/*.conf
+    `
+  }
+
+  # Baseline security response headers at the edge
+  header {
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    -Server
+  }
+
+  # Route backend API, OpenAPI docs, and health checks to Play Framework
+  @backend path /api/* /health/*
+  handle @backend {
+    reverse_proxy {$BACKEND_UPSTREAM:http://backend:9000} {
+      header_up X-Real-IP {remote_host}
+    }
+  }
+
+  # Route everything else to the Angular SPA container
+  handle {
+    reverse_proxy {$FRONTEND_UPSTREAM:http://frontend:80}
+  }
+}

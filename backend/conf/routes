@@ -1,0 +1,64 @@
+# Routes
+# ~~~~
+
+# Health & OpenAPI Docs
+GET     /health/live                                controllers.HealthController.live
+GET     /health/ready                               controllers.HealthController.ready
+GET     /api/openapi.yaml                           controllers.DocsController.openApiSpec
+GET     /api/docs                                   controllers.DocsController.swaggerUi
+
+# Authentication
+POST    /api/auth/login                             controllers.AuthController.login
+POST    /api/auth/refresh                           controllers.AuthController.refresh
+POST    /api/auth/logout                            controllers.AuthController.logout
+GET     /api/auth/me                                controllers.AuthController.me
+
+# Users
+GET     /api/users/assignable-members               controllers.UserController.assignableMembers
+GET     /api/users                                  controllers.UserController.list(page: Int ?= 1, pageSize: Int ?= 20, search: Option[String], role: Option[String], isActive: Option[Boolean])
+POST    /api/users                                  controllers.UserController.create
+GET     /api/users/:id                              controllers.UserController.getById(id: String)
+PUT     /api/users/:id                              controllers.UserController.update(id: String)
+PATCH   /api/users/:id/roles                        controllers.UserController.updateRoles(id: String)
+DELETE  /api/users/:id/permanent                    controllers.UserController.deletePermanent(id: String)
+DELETE  /api/users/:id                              controllers.UserController.deactivate(id: String)
+
+# Roles & Permissions
+GET     /api/roles                                  controllers.RoleController.list
+POST    /api/roles                                  controllers.RoleController.create
+PUT     /api/roles/:id                              controllers.RoleController.update(id: String)
+GET     /api/permissions                            controllers.RoleController.listPermissions
+
+# Projects
+GET     /api/projects                               controllers.ProjectController.list(page: Int ?= 1, pageSize: Int ?= 20, search: Option[String], status: Option[String], approvalStatus: Option[String])
+POST    /api/projects                               controllers.ProjectController.create
+GET     /api/projects/:id                           controllers.ProjectController.getById(id: String)
+PUT     /api/projects/:id                           controllers.ProjectController.update(id: String)
+DELETE  /api/projects/:id                           controllers.ProjectController.delete(id: String)
+PATCH   /api/projects/:id/manager                   controllers.ProjectController.assignManager(id: String)
+PATCH   /api/projects/:id/approve                   controllers.ProjectController.approve(id: String)
+PATCH   /api/projects/:id/reject                    controllers.ProjectController.reject(id: String)
+GET     /api/projects/:id/members                   controllers.ProjectController.listMembers(id: String)
+POST    /api/projects/:id/members                   controllers.ProjectController.addMember(id: String)
+DELETE  /api/projects/:id/members/:userId           controllers.ProjectController.removeMember(id: String, userId: String)
+GET     /api/projects/:id/progress                  controllers.ProjectController.progress(id: String)
+GET     /api/projects/:id/member-stats              controllers.ProjectController.memberStats(id: String)
+
+# Tasks
+GET     /api/projects/:id/tasks                     controllers.TaskController.listByProject(id: String, status: Option[String], priority: Option[String], assigneeId: Option[String], search: Option[String])
+POST    /api/projects/:id/tasks                     controllers.TaskController.create(id: String)
+GET     /api/tasks/:id                              controllers.TaskController.getById(id: String)
+PUT     /api/tasks/:id                              controllers.TaskController.update(id: String)
+PATCH   /api/tasks/:id/status                       controllers.TaskController.updateStatus(id: String)
+GET     /api/tasks/:id/history                      controllers.TaskController.history(id: String)
+
+# Dashboards
+GET     /api/dashboard/super-admin                  controllers.DashboardController.superAdmin
+GET     /api/dashboard/admin                        controllers.DashboardController.admin
+GET     /api/dashboard/manager                      controllers.DashboardController.manager
+GET     /api/dashboard/employee                     controllers.DashboardController.employee
+
+# System Settings & Audit Logs
+GET     /api/audit-logs                             controllers.SystemController.auditLogs(page: Int ?= 1, pageSize: Int ?= 25, actorId: Option[String], entityType: Option[String], action: Option[String])
+GET     /api/system/settings                        controllers.SystemController.listSettings
+PUT     /api/system/settings                        controllers.SystemController.updateSetting

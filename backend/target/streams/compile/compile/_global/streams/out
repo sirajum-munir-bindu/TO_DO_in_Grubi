@@ -1,0 +1,91 @@
+[error] -- [E018] Syntax Error: /run/media/bindu/HDD/VS code/To-Do/backend/app/filters/RequestIdFilter.scala:11:38 
+[error] 11 |class RequestIdFilter @Inject()(using val mat: Materializer, ec: ExecutionContext) extends Filter:
+[error]    |                                      ^^^
+[error]    |                                      expression expected but val found
+[error]    |
+[error]    | longer explanation available when compiling with `-explain`
+[error] -- [E008] Not Found Error: /run/media/bindu/HDD/VS code/To-Do/backend/app/errors/GlobalErrorHandler.scala:36:18 
+[error] 36 |      case Status.PAYLOAD_TOO_LARGE   => ("PAYLOAD_TOO_LARGE", "Request payload exceeds the allowed limit")
+[error]    |           ^^^^^^^^^^^^^^^^^^^^^^^^
+[error]    |  value PAYLOAD_TOO_LARGE is not a member of object play.api.http.Status
+[error] -- [E050] Type Error: /run/media/bindu/HDD/VS code/To-Do/backend/app/filters/RequestIdFilter.scala:11:23 
+[error] 11 |class RequestIdFilter @Inject()(using val mat: Materializer, ec: ExecutionContext) extends Filter:
+[error]    |                      ^^^^^^^^^
+[error]    |        constructor Inject in trait Inject does not take more parameters
+[error]    |
+[error]    | longer explanation available when compiling with `-explain`
+[error] -- [E006] Not Found Error: /run/media/bindu/HDD/VS code/To-Do/backend/app/filters/RequestIdFilter.scala:11:61 
+[error] 11 |class RequestIdFilter @Inject()(using val mat: Materializer, ec: ExecutionContext) extends Filter:
+[error]    |                                                             ^^
+[error]    |                                        Not found: ec - did you mean eq?
+[error]    |
+[error]    | longer explanation available when compiling with `-explain`
+[error] -- [E172] Type Error: /run/media/bindu/HDD/VS code/To-Do/backend/app/filters/RequestIdFilter.scala:17:63 
+[error] 17 |    nextFilter(updated).map(_.withHeaders(HeaderName -> reqId))
+[error]    |                                                               ^
+[error]    |Cannot find an implicit ExecutionContext. You might add
+[error]    |an (implicit ec: ExecutionContext) parameter to your method.
+[error]    |
+[error]    |The ExecutionContext is used to configure how and on which
+[error]    |thread pools asynchronous tasks (such as Futures) will run,
+[error]    |so the specific ExecutionContext that is selected is important.
+[error]    |
+[error]    |If your application does not define an ExecutionContext elsewhere,
+[error]    |consider using Scala's global ExecutionContext by defining
+[error]    |the following:
+[error]    |
+[error]    |implicit val ec: scala.concurrent.ExecutionContext = scala.concurrent.ExecutionContext.global
+[error]    |
+[error]    |One of the following imports might fix the problem:
+[error]    |
+[error]    |  import controllers.Execution.trampoline
+[error]    |  import play.core.Execution.Implicits.trampoline
+[error]    |  import org.apache.pekko.actor.TypedActor.dispatcher
+[error]    |  import play.api.libs.streams.Execution.Implicits.trampoline
+[error]    |  import scala.concurrent.ExecutionContext.Implicits.global
+[error]    |
+[error] -- [E007] Type Mismatch Error: /run/media/bindu/HDD/VS code/To-Do/backend/app/repositories/AuditRepository.scala:102:13 
+[error] 102 |        .on((params.toSeq :+ ("limit" -> pageSize) :+ ("offset" -> offset))*)
+[error]     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[error]     |Found:    Seq[anorm.NamedParameter | (String, Int)]
+[error]     |Required: Seq[anorm.NamedParameter] | Array[? <: anorm.NamedParameter]
+[error]     |
+[error]     | longer explanation available when compiling with `-explain`
+[error] -- [E007] Type Mismatch Error: /run/media/bindu/HDD/VS code/To-Do/backend/app/repositories/ProjectRepository.scala:115:13 
+[error] 115 |        .on((params.toSeq :+ ("limit" -> pageSize) :+ ("offset" -> offset))*)
+[error]     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[error]     |Found:    Seq[anorm.NamedParameter | (String, Int)]
+[error]     |Required: Seq[anorm.NamedParameter] | Array[? <: anorm.NamedParameter]
+[error]     |
+[error]     | longer explanation available when compiling with `-explain`
+[error] -- [E007] Type Mismatch Error: /run/media/bindu/HDD/VS code/To-Do/backend/app/repositories/TaskRepository.scala:252:47 
+[error] 252 |        val fromStatus = TaskStatus.fromString(currentStatusRaw).getOrElse(TaskStatus.Todo)
+[error]     |                                               ^^^^^^^^^^^^^^^^
+[error]     |                                    Found:    (currentStatusRaw : Any)
+[error]     |                                    Required: String
+[error]     |
+[error]     | longer explanation available when compiling with `-explain`
+[error] -- [E007] Type Mismatch Error: /run/media/bindu/HDD/VS code/To-Do/backend/app/repositories/TaskRepository.scala:259:43 
+[error] 259 |              Json.obj("currentVersion" -> currentVersion)
+[error]     |                                           ^^^^^^^^^^^^^^
+[error]     |                      Found:    (currentVersion : Any)
+[error]     |                      Required: play.api.libs.json.Json.JsValueWrapper
+[error]     |
+[error]     | longer explanation available when compiling with `-explain`
+[warn] -- Warning: /run/media/bindu/HDD/VS code/To-Do/backend/app/repositories/TaskRepository.scala:251:49 
+[warn] 251 |        val (currentStatusRaw, currentVersion) = currentRow
+[warn]     |                                                 ^^^^^^^^^^
+[warn]     |pattern's type (Any, Any) does not match the right hand side expression's type String ~ Int
+[warn]     |
+[warn]     |If the narrowing is intentional, this can be communicated by adding `: @unchecked` after the expression,
+[warn]     |which may result in a MatchError at runtime.
+[warn]     |This patch can be rewritten automatically under -rewrite -source 3.2-migration.
+[error] -- [E007] Type Mismatch Error: /run/media/bindu/HDD/VS code/To-Do/backend/app/repositories/UserRepository.scala:218:13 
+[error] 218 |        .on((params.toSeq :+ ("limit" -> pageSize) :+ ("offset" -> offset))*)
+[error]     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[error]     |Found:    Seq[anorm.NamedParameter | (String, Int)]
+[error]     |Required: Seq[anorm.NamedParameter] | Array[? <: anorm.NamedParameter]
+[error]     |
+[error]     | longer explanation available when compiling with `-explain`
+[warn] one warning found
+[error] 10 errors found

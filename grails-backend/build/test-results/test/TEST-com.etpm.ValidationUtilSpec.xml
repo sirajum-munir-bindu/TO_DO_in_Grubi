@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.etpm.ValidationUtilSpec" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-30T18:28:48.079Z" hostname="bindu-B560M-AORUS-ELITE" time="0.038">
+  <properties/>
+  <testcase name="normalizes valid emails and rejects malformed ones" classname="com.etpm.ValidationUtilSpec" time="0.005"/>
+  <testcase name="enforces password complexity policy [weak: short1A, #0]" classname="com.etpm.ValidationUtilSpec" time="0.002"/>
+  <testcase name="enforces password complexity policy [weak: alllowercase123, #1]" classname="com.etpm.ValidationUtilSpec" time="0.001"/>
+  <testcase name="enforces password complexity policy [weak: NoDigitsAtAll!, #2]" classname="com.etpm.ValidationUtilSpec" time="0.0"/>
+  <testcase name="validates date ranges properly" classname="com.etpm.ValidationUtilSpec" time="0.002"/>
+  <testcase name="clamps pagination safely" classname="com.etpm.ValidationUtilSpec" time="0.018"/>
+  <testcase name="parses valid UUID and rejects invalid UUID" classname="com.etpm.ValidationUtilSpec" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,136 @@
+server:
+  port: ${PORT:9000}
+  shutdown: graceful
+  forward-headers-strategy: native
+  error:
+    whitelabel:
+      enabled: false
+  tomcat:
+    max-http-form-post-size: 10MB
+    max-swallow-size: 10MB
+    relaxed-query-chars: []
+
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  application:
+    name: employee-task-mgmt-grails-api
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/task_mgmt}
+    username: ${POSTGRES_USER:task_mgmt_user}
+    password: ${POSTGRES_PASSWORD:dev_postgres_password_change_me}
+    hikari:
+      maximum-pool-size: 16
+      minimum-idle: 4
+      connection-timeout: 5000
+      idle-timeout: 300000
+      pool-name: etpm-hikari-pool
+
+grails:
+  profile: rest-api
+  codegen:
+    defaultPackage: com.etpm
+  mime:
+    disable:
+      accept:
+        header:
+          userAgents:
+            - Gecko
+            - WebKit
+            - Presto
+            - Trident
+    types:
+      json:
+        - application/json
+        - text/json
+      yaml:
+        - application/yaml
+        - text/yaml
+      html:
+        - text/html
+      all: '*/*'
+  urlmapping:
+    cache:
+      maxsize: 1000
+  controllers:
+    defaultScope: singleton
+    upload:
+      maxFileSize: 10485760
+      maxRequestSize: 10485760
+  converters:
+    encoding: UTF-8
+
+hibernate:
+  hbm2ddl:
+    auto: none
+  dialect: org.hibernate.dialect.PostgreSQL10Dialect
+  cache:
+    queries: false
+    use_second_level_cache: false
+    use_query_cache: false
+  show_sql: false
+  format_sql: false
+  jdbc:
+    time_zone: UTC
+
+dataSource:
+  pooled: true
+  dbCreate: none
+  driverClassName: org.postgresql.Driver
+  url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/task_mgmt}
+  username: ${POSTGRES_USER:task_mgmt_user}
+  password: ${POSTGRES_PASSWORD:dev_postgres_password_change_me}
+
+# Application Configuration (matches existing Scala Play backend env vars)
+app:
+  env: ${APP_ENV:development}
+  enableApiDocs: ${ENABLE_API_DOCS:true}
+  corsAllowedOrigins: ${CORS_ALLOWED_ORIGINS:http://localhost:8080,http://localhost:4200,https://full-thank-mainly-tips.trycloudflare.com,https://radios-alloy-pretty-euros.z1.trycloudflare.com}
+  auth:
+    jwtSecret: ${JWT_SECRET:dev_only_replace_this_with_a_long_random_jwt_signing_secret_key_0001}
+    jwtIssuer: ${JWT_ISSUER:employee-task-mgmt}
+    jwtAudience: ${JWT_AUDIENCE:employee-task-mgmt-clients}
+    accessTokenTtlMinutes: ${JWT_ACCESS_TTL_MINUTES:15}
+    refreshTokenTtlDays: ${REFRESH_TOKEN_TTL_DAYS:7}
+    cookieSecure: ${COOKIE_SECURE:false}
+    rateLimitPerMinute: ${AUTH_RATE_LIMIT_PER_MINUTE:15}
+    argon2:
+      iterations: ${ARGON2_ITERATIONS:3}
+      memoryKb: ${ARGON2_MEMORY_KB:65536}
+      parallelism: ${ARGON2_PARALLELISM:2}
+  valkey:
+    enabled: ${VALKEY_ENABLED:true}
+    uri: ${VALKEY_URI:redis://localhost:6379/0}
+    commandTimeoutMs: ${VALKEY_COMMAND_TIMEOUT_MS:150}
+  bootstrap:
+    enabled: ${BOOTSTRAP_ADMIN_ENABLED:true}
+    email: ${BOOTSTRAP_ADMIN_EMAIL:superadmin@company.local}
+    fullName: ${BOOTSTRAP_ADMIN_NAME:System Super Admin}
+    password: ${BOOTSTRAP_ADMIN_PASSWORD:ChangeMe!SuperAdmin2026}
+
+---
+environments:
+  test:
+    dataSource:
+      dbCreate: none
+    app:
+      env: test
+      valkey:
+        enabled: false
+      bootstrap:
+        enabled: false
+      auth:
+        jwtSecret: test_only_jwt_signing_secret_key_minimum_48_bytes_long_0123456789
+        argon2:
+          iterations: 1
+          memoryKb: 8192
+          parallelism: 1
+  production:
+    dataSource:
+      dbCreate: none
+    app:
+      env: production

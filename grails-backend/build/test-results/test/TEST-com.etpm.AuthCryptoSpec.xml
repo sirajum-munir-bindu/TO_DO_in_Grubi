@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.etpm.AuthCryptoSpec" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-30T18:28:47.012Z" hostname="bindu-B560M-AORUS-ELITE" time="0.247">
+  <properties/>
+  <testcase name="PasswordHasher hashes and verifies matching passwords using argon2id" classname="com.etpm.AuthCryptoSpec" time="0.054"/>
+  <testcase name="JwtService generates and verifies a valid access token" classname="com.etpm.AuthCryptoSpec" time="0.174"/>
+  <testcase name="JwtService rejects tampered tokens" classname="com.etpm.AuthCryptoSpec" time="0.014"/>
+  <testcase name="JwtService generates unique opaque refresh tokens with deterministic sha256 hashes" classname="com.etpm.AuthCryptoSpec" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

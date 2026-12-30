@@ -1,0 +1,288 @@
+openapi: 3.1.0
+info:
+  title: Employee Task & Project Management API
+  version: 1.0.0
+  description: |
+    Production-oriented REST API built with Scala 3.3, Play Framework 3.0, PostgreSQL, Valkey, and Coraza WAF.
+    Enforces RBAC + resource-level authorization and the critical rule:
+    **at most one task per project may have status `DOING` at any time (HTTP 409 Conflict)**.
+servers:
+  - url: http://localhost:8080
+    description: Through Coraza WAF reverse proxy
+  - url: http://localhost:9000
+    description: Direct Play API (local development)
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+            details: { type: object }
+            requestId: { type: string }
+    TaskStatus:
+      type: string
+      enum: [TODO, DOING, DONE]
+    TaskPriority:
+      type: string
+      enum: [LOW, MEDIUM, HIGH, URGENT]
+    ProjectStatus:
+      type: string
+      enum: [PLANNING, ACTIVE, ON_HOLD, COMPLETED, ARCHIVED]
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string }
+    UpdateTaskStatusRequest:
+      type: object
+      required: [status]
+      properties:
+        status: { $ref: '#/components/schemas/TaskStatus' }
+        version: { type: integer }
+        note: { type: string }
+
+security:
+  - bearerAuth: []
+
+paths:
+  /health/live:
+    get:
+      summary: Liveness probe
+      security: []
+      responses:
+        '200': { description: API is alive }
+  /health/ready:
+    get:
+      summary: Readiness probe (PostgreSQL + Valkey status)
+      security: []
+      responses:
+        '200': { description: Ready }
+        '503': { description: PostgreSQL unavailable }
+
+  /api/auth/login:
+    post:
+      summary: Authenticate and issue JWT access token + HttpOnly refresh cookie
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200': { description: Authenticated }
+        '401': { description: Invalid credentials }
+        '429': { description: Rate limited }
+  /api/auth/refresh:
+    post:
+      summary: Rotate refresh token cookie and issue new access token
+      security: []
+      responses:
+        '200': { description: Token refreshed }
+        '401': { description: Missing, expired, or reused refresh token }
+  /api/auth/logout:
+    post:
+      summary: Revoke refresh token family and access token JTI
+      responses:
+        '200': { description: Logged out }
+  /api/auth/me:
+    get:
+      summary: Get current authenticated user profile, roles, and permissions
+      responses:
+        '200': { description: Current user }
+
+  /api/users:
+    get:
+      summary: List users (paginated, filterable)
+      responses:
+        '200': { description: User page }
+    post:
+      summary: Create user (RBAC scoped)
+      responses:
+        '201': { description: User created }
+        '409': { description: Email already exists }
+  /api/users/{id}:
+    get:
+      summary: Get user by UUID
+      responses:
+        '200': { description: User detail }
+    put:
+      summary: Update user profile or active flag
+      responses:
+        '200': { description: Updated }
+    delete:
+      summary: Soft-deactivate user and revoke all refresh tokens
+      responses:
+        '200': { description: Deactivated }
+  /api/users/{id}/roles:
+    patch:
+      summary: Replace user roles
+      responses:
+        '200': { description: Roles updated }
+
+  /api/roles:
+    get:
+      summary: List roles with permissions
+      responses:
+        '200': { description: Roles list }
+    post:
+      summary: Create custom role (Super Admin)
+      responses:
+        '201': { description: Role created }
+  /api/roles/{id}:
+    put:
+      summary: Update role permissions (Super Admin)
+      responses:
+        '200': { description: Role updated }
+  /api/permissions:
+    get:
+      summary: List all system permissions
+      responses:
+        '200': { description: Permissions list }
+
+  /api/projects:
+    get:
+      summary: List accessible projects (role-scoped)
+      responses:
+        '200': { description: Project page }
+    post:
+      summary: Create project (Super Admin, Admin, or Project Manager)
+      responses:
+        '201': { description: Project created }
+  /api/projects/{id}:
+    get:
+      summary: Get project detail
+      responses:
+        '200': { description: Project detail }
+    put:
+      summary: Update project
+      responses:
+        '200': { description: Project updated }
+  /api/projects/{id}/manager:
+    patch:
+      summary: Assign or reassign Project Manager (Admin / Super Admin)
+      responses:
+        '200': { description: Manager assigned }
+  /api/projects/{id}/members:
+    get:
+      summary: List project members
+      responses:
+        '200': { description: Members list }
+    post:
+      summary: Add employee to project (many-to-many)
+      responses:
+        '201': { description: Member added }
+  /api/projects/{id}/members/{userId}:
+    delete:
+      summary: Remove member from project
+      responses:
+        '200': { description: Member removed }
+  /api/projects/{id}/progress:
+    get:
+      summary: Get project progress counts and completion percentage
+      responses:
+        '200': { description: Project progress }
+  /api/projects/{id}/approve:
+    patch:
+      summary: Approve a pending project so assigned members can see and work on it (Admin / Super Admin)
+      responses:
+        '200': { description: Project approved }
+        '403': { description: Admin or Super Admin required }
+  /api/projects/{id}/reject:
+    patch:
+      summary: Reject a pending project with optional reason (Admin / Super Admin)
+      responses:
+        '200': { description: Project rejected }
+        '403': { description: Admin or Super Admin required }
+  /api/projects/{id}/member-stats:
+    get:
+      summary: Get per-member task statistics for a project (Project Manager, Admin, or Super Admin)
+      responses:
+        '200': { description: Team member statistics }
+        '403': { description: Not authorized to manage/view stats for this project }
+
+  /api/projects/{id}/tasks:
+    get:
+      summary: List tasks for project Kanban board
+      responses:
+        '200': { description: Project tasks }
+    post:
+      summary: Create task in project (PM or Super Admin)
+      responses:
+        '201': { description: Task created }
+  /api/tasks/{id}:
+    get:
+      summary: Get task detail
+      responses:
+        '200': { description: Task detail }
+    put:
+      summary: Update task details and assignee
+      responses:
+        '200': { description: Task updated }
+  /api/tasks/{id}/status:
+    patch:
+      summary: Transition task status (enforces single DOING task per project with row lock + partial unique index)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateTaskStatusRequest' }
+      responses:
+        '200': { description: Status updated }
+        '403': { description: Unauthorized to move this task }
+        '409':
+          description: Another task in this project is already DOING, optimistic lock mismatch, or invalid transition
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+  /api/tasks/{id}/history:
+    get:
+      summary: List task status audit history
+      responses:
+        '200': { description: Task history }
+
+  /api/dashboard/super-admin:
+    get:
+      summary: Super Admin KPI & activity dashboard
+      responses:
+        '200': { description: Super Admin dashboard }
+  /api/dashboard/admin:
+    get:
+      summary: Admin organizational dashboard
+      responses:
+        '200': { description: Admin dashboard }
+  /api/dashboard/manager:
+    get:
+      summary: Project Manager dashboard
+      responses:
+        '200': { description: Manager dashboard }
+  /api/dashboard/employee:
+    get:
+      summary: Employee dashboard
+      responses:
+        '200': { description: Employee dashboard }
+
+  /api/audit-logs:
+    get:
+      summary: List system audit logs (Super Admin)
+      responses:
+        '200': { description: Audit logs page }
+  /api/system/settings:
+    get:
+      summary: List system settings (Super Admin)
+      responses:
+        '200': { description: Settings list }
+    put:
+      summary: Update a system setting (Super Admin)
+      responses:
+        '200': { description: Setting updated }

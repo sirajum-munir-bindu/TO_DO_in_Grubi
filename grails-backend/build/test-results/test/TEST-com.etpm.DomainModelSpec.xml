@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.etpm.DomainModelSpec" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-30T18:28:47.260Z" hostname="bindu-B560M-AORUS-ELITE" time="0.017">
+  <properties/>
+  <testcase name="TaskStatus allows employees TODO -&gt; DOING -&gt; DONE and DOING -&gt; TODO" classname="com.etpm.DomainModelSpec" time="0.004"/>
+  <testcase name="TaskStatus prevents employees from skipping TODO -&gt; DONE or reopening DONE tasks" classname="com.etpm.DomainModelSpec" time="0.0"/>
+  <testcase name="TaskStatus allows project managers to reopen DONE -&gt; TODO but not DONE -&gt; DOING" classname="com.etpm.DomainModelSpec" time="0.0"/>
+  <testcase name="AuthenticatedPrincipal always grants permissions to SUPER_ADMIN" classname="com.etpm.DomainModelSpec" time="0.007"/>
+  <testcase name="AuthenticatedPrincipal only grants explicitly assigned permissions to EMPLOYEE" classname="com.etpm.DomainModelSpec" time="0.001"/>
+  <testcase name="enum parsers normalize strings case-insensitively" classname="com.etpm.DomainModelSpec" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
