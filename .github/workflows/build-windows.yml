@@ -1,0 +1,96 @@
+name: Build Windows Desktop
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'flutter_desktop_app/**'
+      - '.github/workflows/build-windows.yml'
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: 'Default API base URL baked into the release build'
+        required: false
+        default: 'http://localhost:8080'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Build Windows Release (.exe)
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: flutter_desktop_app
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Enable Windows desktop support
+        run: flutter config --enable-windows-desktop
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze project
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run unit and widget tests
+        run: flutter test --reporter=expanded
+
+      - name: Build Windows release executable
+        env:
+          API_BASE_URL: ${{ inputs.api_base_url || 'http://localhost:8080' }}
+        run: flutter build windows --release --dart-define=API_BASE_URL="$env:API_BASE_URL"
+
+      - name: Package Windows release bundle
+        shell: pwsh
+        run: |
+          $releaseDir = "build\windows\x64\runner\Release"
+          if (-not (Test-Path "$releaseDir\etpm_desktop.exe")) {
+            Write-Error "Expected binary not found at $releaseDir\etpm_desktop.exe"
+            exit 1
+          }
+          $zipPath = "etpm-desktop-windows-x64.zip"
+          if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
+          Compress-Archive -Path "$releaseDir\*" -DestinationPath $zipPath -CompressionLevel Optimal
+          Get-Item $zipPath | Select-Object Name, Length
+
+      - name: Upload Windows build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: etpm-desktop-windows-x64
+          path: flutter_desktop_app/etpm-desktop-windows-x64.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    name: Publish GitHub Release
+    needs: build-windows
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download Windows build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: etpm-desktop-windows-x64
+
+      - name: Attach zip to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: etpm-desktop-windows-x64.zip
+          generate_release_notes: true
