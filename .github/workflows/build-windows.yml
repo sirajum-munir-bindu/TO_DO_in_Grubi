@@ -22,7 +22,8 @@ permissions:
 jobs:
   build-windows:
     name: Build Windows Release (.exe)
-    runs-on: windows-latest
+    runs-on: windows-2022
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: flutter_desktop_app
